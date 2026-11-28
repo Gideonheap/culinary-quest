@@ -1,0 +1,28 @@
+/* Culinary Quest London palette.
+   Base: sky-blue-light #8ecae6, blue-green #219ebc, deep-space-blue #023047, amber-flame #ffb703, princeton-orange #fb8500.
+   Every colour the app uses is a token here; app.css never uses literal colours.
+   A few tokens (muted text, lines, map ground, the darker orange for small text) are tints or shades of the base five. */
+:root{
+  --bg:#f2f8fb; --surface:#ffffff; --fg:#023047; --muted:#4a6878; --line:#d3e6ef; --track:#e6f2f8;
+  --brand:#023047; --brand-ink:#ffffff; --cta:#fb8500; --cta-ink:#023047; --link:#023047; --pin-ink:#023047;
+  --c1:#fb8500; --c2:#219ebc; --c3:#ffb703; --c4:#8ecae6;
+  --up:#219ebc; --down:#fb8500; --even:#ffb703; --down-ink:#b35c00;
+  --chip-ink:#023047; --logo-rim:#ffb703; --logo-plate:#ffffff; --logo-star:#fb8500;
+  --map-bg:#eaf4f9; --map-grid:#d8e9f1; --map-road:#ffffff; --map-road-edge:#c3dbe7; --map-park:#d4ebdc; --map-land:#a9bdc8;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#011c2a; --surface:#06324a; --fg:#e8f4fa; --muted:#9dbccb; --line:#134560; --track:#0d3a52;
+  --brand:#219ebc; --brand-ink:#021b29; --cta:#fb8500; --cta-ink:#021b29; --link:#8ecae6; --pin-ink:#021b29;
+  --c1:#fb8500; --c2:#8ecae6; --c3:#ffb703; --c4:#219ebc;
+  --up:#8ecae6; --down:#fb8500; --even:#ffb703; --down-ink:#ffa64d;
+  --chip-ink:#023047; --logo-rim:#ffb703; --logo-plate:#023047; --logo-star:#fb8500;
+  --map-bg:#04263a; --map-grid:#0b3349; --map-road:#164a66; --map-road-edge:#0b3349; --map-park:#12402f; --map-land:#6f8d9c;
+  color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#011c2a; --surface:#06324a; --fg:#e8f4fa; --muted:#9dbccb; --line:#134560; --track:#0d3a52;
+  --brand:#219ebc; --brand-ink:#021b29; --cta:#fb8500; --cta-ink:#021b29; --link:#8ecae6; --pin-ink:#021b29;
+  --c1:#fb8500; --c2:#8ecae6; --c3:#ffb703; --c4:#219ebc;
+  --up:#8ecae6; --down:#fb8500; --even:#ffb703; --down-ink:#ffa64d;
+  --chip-ink:#023047; --logo-rim:#ffb703; --logo-plate:#023047; --logo-star:#fb8500;
+  --map-bg:#04263a; --map-grid:#0b3349; --map-road:#164a66; --map-road-edge:#0b3349; --map-park:#12402f; --map-land:#6f8d9c;
+  color-scheme:dark}

@@ -1,0 +1,25 @@
+/* Culinary Quest Nottingham: placeholder palette (greens from Notts Plate Scores), swap freely. */
+:root{
+  --bg:#f3f5f1; --surface:#ffffff; --fg:#17231c; --muted:#5d6b62; --line:#dbe2dc; --track:#e6ebe5;
+  --brand:#1f5c3f; --brand-ink:#ffffff; --cta:#1f5c3f; --cta-ink:#ffffff; --link:#1f5c3f; --pin-ink:#ffffff; --down-ink:#b5452b;
+  --c1:#1f7a4a; --c2:#b5452b; --c3:#2b6cb0; --c4:#b7860b;
+  --up:#1f7a4a; --down:#b5452b; --even:#7a6a2b;
+  --chip-ink:#17231c; --logo-rim:#e0b43a; --logo-plate:#ffffff; --logo-star:#1f5c3f;
+  --map-bg:#e8ede6; --map-grid:#d3dbd2; --map-road:#ffffff; --map-road-edge:#c9d2c8; --map-park:#cfe6cf; --map-land:#7f8c83;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0f1712; --surface:#18231c; --fg:#e7eee8; --muted:#9aaa9f; --line:#2a382f; --track:#223027;
+  --brand:#6fcf9b; --brand-ink:#0b1a12; --cta:#6fcf9b; --cta-ink:#0b1a12; --link:#6fcf9b; --pin-ink:#0b1a12; --down-ink:#ef8466;
+  --c1:#6fcf9b; --c2:#ef8466; --c3:#7fb2ef; --c4:#e9c46a;
+  --up:#6fcf9b; --down:#ef8466; --even:#d9c27a;
+  --chip-ink:#17231c; --logo-rim:#e9c46a; --logo-plate:#18231c; --logo-star:#6fcf9b;
+  --map-bg:#141f18; --map-grid:#223027; --map-road:#2f3f35; --map-road-edge:#223027; --map-park:#1c3424; --map-land:#6d7e73;
+  color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0f1712; --surface:#18231c; --fg:#e7eee8; --muted:#9aaa9f; --line:#2a382f; --track:#223027;
+  --brand:#6fcf9b; --brand-ink:#0b1a12; --cta:#6fcf9b; --cta-ink:#0b1a12; --link:#6fcf9b; --pin-ink:#0b1a12; --down-ink:#ef8466;
+  --c1:#6fcf9b; --c2:#ef8466; --c3:#7fb2ef; --c4:#e9c46a;
+  --up:#6fcf9b; --down:#ef8466; --even:#d9c27a;
+  --chip-ink:#17231c; --logo-rim:#e9c46a; --logo-plate:#18231c; --logo-star:#6fcf9b;
+  --map-bg:#141f18; --map-grid:#223027; --map-road:#2f3f35; --map-road-edge:#223027; --map-park:#1c3424; --map-land:#6d7e73;
+  color-scheme:dark}
