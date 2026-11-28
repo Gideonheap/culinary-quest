@@ -17,6 +17,8 @@
 
   const S = {
     uid: null, db: null, user: null, canWrite: false, mode: "local",
+    // shared = scores go to a shared store and friends' scores show. Off = personal mode (this device only).
+    shared: !!(window.claude && typeof window.claude.use === "function"),
     mine: loadLocal(), others: {},          // others: uid -> ratings
     tab: "scores", mapMode: "all", open: new Set(), editing: new Set(), selected: null, me: null,
     dirty: false, renderPending: false, migrated: false,
@@ -51,7 +53,7 @@
 
   /* ---------- sync status ---------- */
   const SYNC_TEXT = {
-    local: "Scores are saved on this device only. Open this page on claude.ai, signed in, to share them with friends.",
+    local: "Personal mode: your scores are saved on this device only, and only you can see them.",
     connecting: "Connecting to shared scores…",
     slow: "Shared scores can't be reached yet. Your scores are kept on this device for now.",
     live: "Live: your scores are shared with everyone who opens this page.",
@@ -105,8 +107,15 @@
     const rated = R.filter(r => valid(S.mine[r.id]));
     $("s-rated").textContent = `${rated.length}/${R.length}`;
     $("s-avg").textContent = rated.length ? fmt1(mean(rated.map(r => overall(S.mine[r.id])))) : "–";
-    const people = new Set(Object.keys(S.others).filter(u => R.some(r => valid(S.others[u][r.id]))));
-    $("s-people").textContent = String(people.size + (rated.length ? 1 : 0));
+    if (S.shared) {
+      const people = new Set(Object.keys(S.others).filter(u => R.some(r => valid(S.others[u][r.id]))));
+      $("s-people").textContent = String(people.size + (rated.length ? 1 : 0));
+      $("s-people-label").textContent = "People scoring";
+    } else {
+      const best = [...rated].sort((a, b) => overall(S.mine[b.id]) - overall(S.mine[a.id]))[0];
+      $("s-people").textContent = best ? best.name.split(" ")[0] : "–";
+      $("s-people-label").textContent = "Your top";
+    }
   }
 
   function card(r, i) {
@@ -126,7 +135,7 @@
     const fr = el("div", "box");
     fr.append(el("span", null, st.friends.length ? `Friends' avg (${st.friends.length})` : "Friends' avg"),
       el("b", null, st.friendsOverall == null ? "–" : fmt1(st.friendsOverall)), el("small", null, " /100"));
-    head.append(you, fr);
+    if (S.shared) head.append(you, fr); else { head.classList.add("solo"); head.append(you); }
     c.append(top, head);
 
     const editing = S.editing.has(r.id) || !!st.mine;
@@ -176,7 +185,7 @@
     }
 
     const v = verdict(st);
-    if (st.mine) c.append(el("span", "verdict " + v.cls, v.text));
+    if (st.mine && S.shared) c.append(el("span", "verdict " + v.cls, v.text));
 
     const actions = el("div", "row-actions");
     const tog = el("button", null, S.open.has(r.id) ? "Hide friends' scores" : `Friends' scores (${st.friends.length})`);
@@ -186,7 +195,8 @@
     const dir = el("a", null, "Directions ↗");
     dir.href = "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(`${r.name}, ${r.address}`);
     dir.target = "_blank"; dir.rel = "noopener";
-    actions.append(tog, onMap, dir);
+    if (S.shared) actions.append(tog);
+    actions.append(onMap, dir);
     if (st.mine) {
       const clr = el("button", "danger", "Clear my score");
       clr.addEventListener("click", () => { delete S.mine[r.id]; S.editing.delete(r.id); queueSave(); renderAll(); });
@@ -194,7 +204,7 @@
     }
     c.append(actions);
 
-    if (S.open.has(r.id)) {
+    if (S.shared && S.open.has(r.id)) {
       const ppl = el("div", "people");
       if (!st.friends.length) ppl.append(el("p", "empty", "No friends have scored this yet. Share the page so they can add theirs."));
       for (const f of st.friends.sort((a, b) => overall(b.r) - overall(a.r))) {
@@ -215,6 +225,7 @@
   /* ---------- ranking ---------- */
   function renderRanking() {
     const ol = $("ranking"); ol.replaceChildren();
+    $("rank-note").textContent = S.shared ? "Ranked by everyone's average overall score, you included." : "Ranked by your own overall scores. Places you haven't scored are at the bottom.";
     const rows = R.map((r, i) => ({ r, i, st: stats(r.id) }))
       .sort((a, b) => (b.st.allOverall ?? -1) - (a.st.allOverall ?? -1));
     for (const { r, st } of rows) {
@@ -250,11 +261,11 @@
     return 2 * 6371 * Math.asin(Math.sqrt(h));
   }
   const distText = r => { if (!S.me) return ""; const d = km(S.me, r); return d < 1 ? `${Math.round(d * 1000)} m · ~${Math.max(1, Math.round(d / 0.08))} min walk` : `${d.toFixed(1)} km`; };
-  const pinColor = st => ({ up: "var(--up)", down: "var(--down)", even: "var(--even)", none: "var(--map-land)" })[verdict(st).cls === "none" ? "none" : verdict(st).cls];
+  const pinColor = st => !S.shared ? (st.mine ? "var(--c2)" : "var(--map-land)") : ({ up: "var(--up)", down: "var(--down)", even: "var(--even)", none: "var(--map-land)" })[verdict(st).cls === "none" ? "none" : verdict(st).cls];
 
   // Circle value: everyone's average (you included) or just your own overall.
   function pinValue(st) {
-    const v = S.mapMode === "mine" ? (st.mine ? overall(st.mine) : null) : st.allOverall;
+    const v = (S.mapMode === "mine" || !S.shared) ? (st.mine ? overall(st.mine) : null) : st.allOverall;
     return v == null ? "–" : String(Math.round(v));
   }
   for (const m of ["all", "mine"]) $("mode-" + m).addEventListener("click", () => {
@@ -264,6 +275,10 @@
   });
 
   function renderMap() {
+    $("seg").hidden = !S.shared;
+    $("map-foot").textContent = "Map drawn to scale from approximate coordinates; main roads are simplified. " + (S.shared
+      ? "Each circle shows the average overall score from everyone, you included, or just your own score if you pick My scores. A tick means you've scored it. Tap a circle to see its name. Circle colour compares your score with your friends' average: blue higher, orange lower, amber within 5 points, grey not yet rated."
+      : "Each circle shows your overall score, with a tick once you've scored it. Tap a circle to see its name.");
     const svg = $("map"); svg.setAttribute("viewBox", `0 0 ${W} ${H}`); svg.replaceChildren();
     svg.append(sv("rect", { x: 0, y: 0, width: W, height: H, fill: "var(--map-bg)" }));
     const step = 0.25 / 111.32;   // 250 m grid
@@ -421,10 +436,11 @@
 
   /* ---------- connect to shared scores ---------- */
   (async () => {
-    if (!window.claude || typeof window.claude.use !== "function") { setSync("local"); return; }
+    const personal = () => { S.shared = false; setSync("local"); renderAll(); };
+    if (!window.claude || typeof window.claude.use !== "function") { personal(); return; }
     const [db, user] = await Promise.all([window.claude.use("db"), window.claude.use("user")]);
     S.user = user;
-    if (!db) { setSync("local"); return; }
+    if (!db) { personal(); return; }
     S.db = db;
     S.uid = user ? await user.id() : null;
     const can = user ? await user.can("data.write") : null;

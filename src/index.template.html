@@ -35,19 +35,19 @@
     <div class="summary">
       <div class="stat"><b id="s-rated">0/0</b><span>Rated by you</span></div>
       <div class="stat"><b id="s-avg">–</b><span>Your average</span></div>
-      <div class="stat"><b id="s-people">0</b><span>People scoring</span></div>
+      <div class="stat"><b id="s-people">0</b><span id="s-people-label">People scoring</span></div>
     </div>
     <div class="weights" id="weights"></div>
     <div class="list" id="list"></div>
   </section>
 
   <section id="view-ranking" role="tabpanel" aria-labelledby="tab-ranking" hidden>
-    <p class="note">Ranked by everyone's average overall score, you included.</p>
+    <p class="note" id="rank-note"></p>
     <ol class="ranking" id="ranking"></ol>
   </section>
 
   <section id="view-map" role="tabpanel" aria-labelledby="tab-map" hidden>
-    <div class="seg" role="group" aria-label="Scores shown in the circles">
+    <div class="seg" id="seg" role="group" aria-label="Scores shown in the circles">
       <button id="mode-all" aria-pressed="true">All scores</button>
       <button id="mode-mine" aria-pressed="false">My scores</button>
     </div>
@@ -55,7 +55,7 @@
     <div class="maptools" id="maptools"></div>
     <p id="loc-status" class="note">Tap the map to set where you are.</p>
     <div class="pinlist" id="pinlist"></div>
-    <p class="foot">Map drawn to scale from approximate coordinates; main roads are simplified. Each circle shows the average overall score from everyone, you included, or just your own score if you pick My scores. A tick means you've scored it. Tap a circle to see its name. Circle colour compares your score with your friends' average: blue higher, orange lower, amber within 5 points, grey not yet rated.</p>
+    <p class="foot" id="map-foot"></p>
   </section>
 </main>
 

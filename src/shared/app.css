@@ -56,6 +56,7 @@ h1{font-family:var(--f-display);font-weight:800;font-size:1.65rem;letter-spacing
 .meta{font-size:.8rem;color:var(--muted);margin-top:2px}
 .dist{font:500 .76rem var(--f-num);color:var(--muted);margin-top:2px}
 .headline{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.headline.solo{grid-template-columns:1fr}
 .box{border-radius:var(--r-sm);padding:8px 10px;background:var(--track);min-width:0}
 .box span{display:block;font-size:.68rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
 .box b{font:700 1.7rem var(--f-num);font-variant-numeric:tabular-nums}
@@ -102,6 +103,7 @@ h1{font-family:var(--f-display);font-weight:800;font-size:1.65rem;letter-spacing
 .ranking .bars span{display:inline-flex;align-items:center;gap:4px}
 
 /* map */
+.seg[hidden]{display:none}
 .seg{display:flex;margin-top:14px;background:var(--track);border-radius:999px;padding:3px;gap:3px}
 .seg button{flex:1;border:0;border-radius:999px;padding:8px 10px;background:transparent;color:var(--muted);font-weight:600;font-size:.86rem;cursor:pointer}
 .seg button[aria-pressed="true"]{background:var(--brand);color:var(--brand-ink)}
